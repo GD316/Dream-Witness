@@ -9,9 +9,72 @@
   <title>Accessories — Dream Witness</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tops.css">
+  <script src="js/product-zoom.js" defer></script>
   <script src="js/tops.js" defer></script>
+  <style>
+    .category-lead--accessories-editorial::before {
+      background: radial-gradient(ellipse at 72% 45%, rgba(72, 47, 58, .18), transparent 44%), linear-gradient(100deg, #21191c 0%, #241b1f 48%, rgba(27, 20, 23, .18) 100%);
+    }
+    .category-lead--accessories-editorial .category-lead-art { width: 54%; height: 100%; }
+    .category-lead--accessories-editorial .category-lead-art::after {
+      background: linear-gradient(90deg, rgba(33, 25, 28, .58) 0%, rgba(33, 25, 28, .08) 32%, transparent 76%), linear-gradient(0deg, rgba(15, 12, 14, .18), transparent 35%);
+    }
+    .category-lead--accessories-editorial .category-lead-art img {
+      object-fit: cover;
+      object-position: 72% center;
+      filter: saturate(.86) brightness(.94) contrast(1.04);
+    }
+    .preview-product-grid.preview-product-grid--accessories {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+      margin-inline: 0;
+    }
+    .preview-product-grid--accessories .preview-product-image {
+      aspect-ratio: 4 / 5;
+      cursor: default;
+      background: #21191c;
+    }
+    .preview-product-grid--accessories .preview-product-image > img {
+      display: block;
+      object-fit: cover;
+      filter: none;
+      transition: translate .12s ease, scale .16s ease;
+    }
+    .preview-product-grid--accessories .preview-product-card:hover .preview-product-image > img {
+      transform: none;
+      filter: none;
+    }
+    .preview-product-grid--accessories .accessories-choker-card .preview-product-image > img {
+      object-position: center 48%;
+    }
+    .preview-product-grid--accessories .preview-product-card.product-hover-card .preview-product-image {
+      cursor: pointer;
+      background: radial-gradient(ellipse at 50% 42%, #403438 0%, #2e2528 62%, #1d1719 100%);
+    }
+    .preview-product-grid--accessories .preview-product-image.is-wheel-zoomed { cursor: grab; }
+    .preview-product-grid--accessories .preview-product-image.is-zoom-panning { cursor: grabbing; }
+    .preview-product-grid--accessories .preview-product-card.product-hover-card .preview-product-image .product-hover-image {
+      padding: 6% 10%;
+      object-fit: contain;
+    }
+    .preview-product-grid--accessories .preview-product-card.product-hover-card:hover .image-index,
+    .preview-product-grid--accessories .preview-product-card.product-hover-card.is-garment-view .image-index {
+      color: rgba(244, 231, 225, .84);
+    }
+    @media (max-width: 700px) {
+      .preview-product-grid.preview-product-grid--accessories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-lead--accessories-editorial .category-lead-art { width: 100%; height: 73%; }
+      .category-lead--accessories-editorial .category-lead-art::after {
+        background: linear-gradient(0deg, #21191c 0%, rgba(33, 25, 28, .54) 19%, rgba(33, 25, 28, .03) 60%), linear-gradient(90deg, rgba(20, 15, 17, .04), rgba(20, 15, 17, .1));
+      }
+      .category-lead--accessories-editorial .category-lead-art img { object-position: 66% center; }
+    }
+  </style>
+  <script src="js/cart-count.js" defer></script>
+  <script src="js/footer.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="top">
     <a class="brand-lockup" href="index.html" aria-label="Dream Witness home">
       <img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
@@ -23,7 +86,10 @@
       <a href="index.html#story" aria-label="Story"><img src="images/main/dream-witness-label-story-final.png" alt="Story"></a>
       <a href="index.html#the-muse" aria-label="The Muse"><img src="images/main/dream-witness-label-the-muse.png" alt="The Muse"></a>
     </nav>
-    <span class="bag-icon" role="img" aria-label="Shopping is currently inactive"><img src="images/main/dream-witness-shopping-bag-transparent.png" alt=""></span>
+    <button class="bag-icon" id="open-bag" type="button" aria-label="Open shopping bag, 0 items">
+      <img src="images/main/dream-witness-shopping-bag-transparent.png" alt="">
+      <span class="bag-count" aria-hidden="true">0</span>
+    </button>
   </header>
 
   <main id="main-content">
@@ -31,11 +97,14 @@
       <a href="index.html">HOME</a><span>/</span><a href="index.html#shop">SHOP</a><span>/</span><span aria-current="page">ACCESSORIES</span>
     </nav>
 
-    <section class="category-lead category-lead--accessories" aria-labelledby="category-title">
+    <section class="category-lead category-lead--accessories category-lead--accessories-editorial" aria-labelledby="category-title">
       <div class="category-lead-copy">
         <p class="eyebrow">THE DREAM WITNESS COLLECTION</p>
         <h1 id="category-title">ACCESSORIES</h1>
         <p class="category-description">Small talismans to keep close<br>between dreaming and waking.</p>
+      </div>
+      <div class="category-lead-art">
+        <img src="images/main/optimized-accessories-category-banner.jpg" alt="Dream Witness talisman jewelry arranged on a dark velvet reliquary tray">
       </div>
     </section>
 
@@ -51,13 +120,60 @@
         <span>THE ACCESSORIES EDIT</span>
       </div>
 
-      <div class="preview-product-grid preview-product-grid--single">
-        <article class="preview-product-card">
-          <div class="preview-product-image">
-            <img src="images/main/BROKENSIGILPENDANT.png" alt="Broken Sigil Pendant necklace">
+      <div class="preview-product-grid preview-product-grid--accessories">
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=broken-sigil-pendant" aria-label="View Broken Sigil Pendant">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/BROKENSIGILPENDANT.png" alt="The Broken Sigil Pendant in antique silver with a garnet eye">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-broken-sigil-pendant-product-long-chain-v2.png" alt="" aria-hidden="true">
             <span class="image-index">01</span>
-          </div>
-          <div class="preview-product-info"><div><h3>BROKEN SIGIL PENDANT</h3><p>Antique silver · Garnet eye</p></div><span class="preview-price">$68</span></div>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=broken-sigil-pendant">BROKEN SIGIL PENDANT</a></h3><p>Antique silver · Garnet glass</p></div><span class="preview-price">$68</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=forbidden-talisman-keyring" aria-label="View Forbidden Talisman Keyring">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-accessories-forbidden-talisman-keyring-worn.jpg" alt="Forbidden Talisman Keyring attached to a black phone case">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-forbidden-talisman-keyring-product.png" alt="" aria-hidden="true">
+            <span class="image-index">02</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=forbidden-talisman-keyring">FORBIDDEN TALISMAN KEYRING</a></h3><p>Vintage fabric · Navy tassel · Red crystal</p></div><span class="preview-price">$28</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=vigil-maw-ring" aria-label="View Vigil Maw Ring">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-accessories-skull-mouth-ring-worn-darker-v2.jpg" alt="Oxidized silver skull-mouth ring worn on one finger">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-vigil-maw-ring-product.png" alt="" aria-hidden="true">
+            <span class="image-index">03</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=vigil-maw-ring">VIGIL MAW RING</a></h3><p>Oxidized silver · Sculpted mouth</p></div><span class="preview-price">$98</span></div>
+        </article>
+        <article class="preview-product-card accessories-choker-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=witness-pearl-choker" aria-label="View Witness Pearl Choker">
+            <img loading="lazy" decoding="async" src="images/main/optimized-accessories-baroque-pearl-choker-worn.jpg" alt="Black velvet choker with baroque pearls and smoky crystal worn at the neck">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-witness-pearl-choker-product.png" alt="" aria-hidden="true">
+            <span class="image-index">04</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=witness-pearl-choker">WITNESS PEARL CHOKER</a></h3><p>Black velvet · Baroque pearls · Smoky crystal</p></div><span class="preview-price">$138</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=claw-relic-ear-cuff" aria-label="View Claw Relic Ear Cuff">
+            <img loading="lazy" decoding="async" src="images/main/optimized-accessories-metal-claw-ear-cuff-worn.jpg" alt="Oxidized silver claw ear cuff with a black onyx stone">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-claw-relic-ear-cuff-product.png" alt="" aria-hidden="true">
+            <span class="image-index">05</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=claw-relic-ear-cuff">CLAW RELIC EAR CUFF</a></h3><p>Oxidized silver · Black onyx</p></div><span class="preview-price">$88</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=red-eye-reliquary-pendant" aria-label="View Red Eye Reliquary Pendant">
+            <img loading="lazy" decoding="async" src="images/main/optimized-accessories-red-eye-cube-pendant-worn.jpg" alt="Garnet-eyed cube pendant worn on an antique silver chain">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/accessories-red-eye-reliquary-pendant-product-long-chain-v2.png" alt="" aria-hidden="true">
+            <span class="image-index">06</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=red-eye-reliquary-pendant">RED EYE RELIQUARY PENDANT</a></h3><p>Garnet eye · Oxidized silver · Heavy chain</p></div><span class="preview-price">$148</span></div>
         </article>
       </div>
 <div class="collection-endnote"><span></span><p>MADE FOR THE SPACE BETWEEN</p><span></span></div>
@@ -69,19 +185,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="Dream Witness home"><img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness"></a>
-      <div class="footer-links" role="group" aria-label="Footer navigation">
-        <div class="footer-link-column footer-shop-links" role="img" aria-label="Shop: All products, new arrivals, tops, outerwear, bottoms, accessories"><span class="footer-link-heading footer-shop-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-shop-all"></span><span class="footer-link-item footer-shop-new"></span><span class="footer-link-item footer-shop-tops"></span><span class="footer-link-item footer-shop-outerwear"></span><span class="footer-link-item footer-shop-bottoms"></span><span class="footer-link-item footer-shop-accessories"></span></div></div>
-        <div class="footer-link-column footer-explore-links" role="img" aria-label="Explore: Our Story, The Muse"><span class="footer-link-heading footer-explore-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-explore-story"></span><span class="footer-link-item footer-explore-muse"></span></div></div>
-        <div class="footer-link-column footer-support-links" role="img" aria-label="Support: FAQ, shipping and returns, contact"><span class="footer-support-heading" aria-hidden="true"></span><div class="footer-support-items" aria-hidden="true"><span class="footer-support-item footer-support-faq"></span><span class="footer-support-item footer-support-shipping"></span><span class="footer-support-item footer-support-contact"></span></div></div>
+      <a class="footer-brand" href="index.html#top" aria-label="Dream Witness home">
+        <img loading="lazy" decoding="async" src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
+      </a>
+      <div class="footer-links">
+        <nav class="footer-link-column footer-shop-links" aria-labelledby="footer-shop-heading">
+          <h2 id="footer-shop-heading" class="footer-link-heading footer-shop-heading"><span class="visually-hidden">Shop</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#shop" class="footer-link-item footer-shop-all" aria-label="Shop all collections"></a>
+            <a href="index.html#new-arrivals" class="footer-link-item footer-shop-new" aria-label="New arrivals"></a>
+            <a href="tops.html" class="footer-link-item footer-shop-tops" aria-label="Tops"></a>
+            <a href="outerwear.html" class="footer-link-item footer-shop-outerwear" aria-label="Outerwear"></a>
+            <a href="bottoms.html" class="footer-link-item footer-shop-bottoms" aria-label="Bottoms"></a>
+            <a href="accessories.html" class="footer-link-item footer-shop-accessories" aria-label="Accessories"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-explore-links" aria-labelledby="footer-explore-heading">
+          <h2 id="footer-explore-heading" class="footer-link-heading footer-explore-heading"><span class="visually-hidden">Explore</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#story" class="footer-link-item footer-explore-story" aria-label="Our story"></a>
+            <a href="index.html#the-muse" class="footer-link-item footer-explore-muse" aria-label="The Muse"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-support-links" aria-labelledby="footer-support-heading">
+          <h2 id="footer-support-heading" class="footer-support-heading"><span class="visually-hidden">Support</span></h2>
+          <div class="footer-support-items">
+            <a href="support.html#faq" class="footer-support-item footer-support-faq" aria-label="Frequently asked questions"></a>
+            <a href="support.html#shipping" class="footer-support-item footer-support-shipping" aria-label="Shipping and returns"></a>
+            <a href="support.html#contact" class="footer-support-item footer-support-contact" aria-label="Contact Dream Witness"></a>
+          </div>
+        </nav>
       </div>
       <div class="footer-newsletter">
-        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness.">
-        <form class="newsletter-form"><label class="visually-hidden" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address"><button type="button" aria-label="Newsletter preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button></form>
-        <div class="social-links" aria-label="Social channels"><span><img src="images/main/dream-witness-instagram-icon.png" alt="Instagram"></span><span><img src="images/main/dream-witness-tiktok-icon.png" alt="TikTok"></span><span><img src="images/main/dream-witness-youtube-icon.png" alt="YouTube"></span></div>
-        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved.">
+        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness." loading="lazy" decoding="async">
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Open your email app to request newsletter updates">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </button>
+        </form>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+        <div class="social-links" aria-label="Social platforms (profile addresses are not configured)">
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-instagram-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-tiktok-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-youtube-icon.png" alt=""></span>
+        </div>
+        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved." loading="lazy" decoding="async">
       </div>
     </div>
   </footer>

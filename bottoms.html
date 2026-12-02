@@ -9,9 +9,94 @@
   <title>Bottoms — Dream Witness</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tops.css">
+  <script src="js/product-zoom.js" defer></script>
   <script src="js/tops.js" defer></script>
+  <style>
+    .category-lead--bottoms-editorial::before {
+      background: radial-gradient(ellipse at 72% 43%, rgba(116, 120, 122, .22), transparent 54%), linear-gradient(100deg, #1b1d1f 0%, #242629 58%, rgba(25, 27, 29, .18) 100%);
+    }
+    .category-lead--bottoms-editorial .category-lead-art {
+      width: 54%;
+      height: 100%;
+    }
+    .category-lead--bottoms-editorial .category-lead-art::after {
+      background: linear-gradient(90deg, #1b1d1f 0%, rgba(27, 29, 31, .08) 46%, rgba(16, 17, 18, .02) 100%), linear-gradient(0deg, rgba(16, 17, 18, .14), transparent 38%);
+    }
+    .category-lead--bottoms-editorial .category-lead-art img {
+      object-fit: cover;
+      object-position: right center;
+      filter: saturate(.82) brightness(.9) contrast(1.05);
+    }
+    .preview-product-grid--bottoms {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+      margin-inline: 0;
+    }
+    .preview-product-grid--bottoms .preview-product-image { aspect-ratio: 1122 / 1402; }
+    .preview-product-grid--bottoms .bottoms-selected-product { grid-row: 2; }
+    .preview-product-grid--bottoms .bottoms-selected-product .preview-product-image {
+      background: #252426;
+      cursor: pointer;
+    }
+    .preview-product-grid--bottoms .bottoms-selected-product .preview-product-image > img:first-of-type {
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.94) brightness(1.03) contrast(1.03);
+    }
+    .preview-product-grid--bottoms .bottoms-selected-product:hover .preview-product-image > img:first-of-type {
+      transform: none;
+      filter: saturate(.94) brightness(1.03) contrast(1.03);
+    }
+    .preview-product-grid--bottoms .bottoms-nocte-card .preview-product-image > img:first-of-type { object-position: center top; }
+    .preview-product-grid--bottoms .preview-product-card:nth-child(2) .preview-product-image img {
+      filter: saturate(.94) brightness(1.02) contrast(1.04);
+    }
+    .preview-product-grid--bottoms .preview-product-card:nth-child(2):hover .preview-product-image img {
+      filter: saturate(.96) brightness(1.05) contrast(1.04);
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card .preview-product-image {
+      background: radial-gradient(ellipse at 50% 42%, #5a5354 0%, #403a3c 58%, #292628 100%);
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card .preview-product-image .product-hover-image {
+      padding: 6% 11%;
+      object-fit: contain;
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card:hover .preview-product-image::after,
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card.is-garment-view .preview-product-image::after {
+      opacity: 0;
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card:hover .preview-product-image > img:first-of-type,
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card.is-garment-view .preview-product-image > img:first-of-type {
+      opacity: 0;
+      transform: none;
+      filter: none;
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card:hover .preview-product-image > .product-hover-image,
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card.is-garment-view .preview-product-image > .product-hover-image {
+      opacity: 1;
+      transform: scale(1);
+      filter: none;
+    }
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card:hover .image-index,
+    .preview-product-grid--bottoms .preview-product-card.product-hover-card.is-garment-view .image-index {
+      color: rgba(244, 231, 225, .84);
+    }
+    @media (max-width: 700px) {
+      .preview-product-grid--bottoms .bottoms-selected-product { grid-row: auto; }
+      .category-lead--bottoms-editorial .category-lead-art {
+        width: 100%;
+        height: 73%;
+      }
+      .category-lead--bottoms-editorial .category-lead-art::after {
+        background: linear-gradient(0deg, #1b1d1f 0%, rgba(27, 29, 31, .48) 19%, rgba(27, 29, 31, .04) 60%), linear-gradient(90deg, rgba(20, 22, 24, .04), rgba(20, 22, 24, .08));
+      }
+    }
+  </style>
+  <script src="js/cart-count.js" defer></script>
+  <script src="js/footer.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="top">
     <a class="brand-lockup" href="index.html" aria-label="Dream Witness home">
       <img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
@@ -23,7 +108,10 @@
       <a href="index.html#story" aria-label="Story"><img src="images/main/dream-witness-label-story-final.png" alt="Story"></a>
       <a href="index.html#the-muse" aria-label="The Muse"><img src="images/main/dream-witness-label-the-muse.png" alt="The Muse"></a>
     </nav>
-    <span class="bag-icon" role="img" aria-label="Shopping is currently inactive"><img src="images/main/dream-witness-shopping-bag-transparent.png" alt=""></span>
+    <button class="bag-icon" id="open-bag" type="button" aria-label="Open shopping bag, 0 items">
+      <img src="images/main/dream-witness-shopping-bag-transparent.png" alt="">
+      <span class="bag-count" aria-hidden="true">0</span>
+    </button>
   </header>
 
   <main id="main-content">
@@ -31,14 +119,14 @@
       <a href="index.html">HOME</a><span>/</span><a href="index.html#shop">SHOP</a><span>/</span><span aria-current="page">BOTTOMS</span>
     </nav>
 
-    <section class="category-lead category-lead--bottoms" aria-labelledby="category-title">
+    <section class="category-lead category-lead--bottoms category-lead--bottoms-editorial" aria-labelledby="category-title">
       <div class="category-lead-copy">
         <p class="eyebrow">THE DREAM WITNESS COLLECTION</p>
         <h1 id="category-title">BOTTOMS</h1>
-        <p class="category-description">Sculpted silhouettes and dark textures<br>for the hours between sleep and waking.</p>
+        <p class="category-description">Veiled layers and shadowed silhouettes<br>for the hours between sleep and waking.</p>
       </div>
       <div class="category-lead-art">
-        <img src="images/main/bottoms-category-model-mini-skirt-alt-scene.png" alt="The Static Velvet Mini worn by a Dream Witness model">
+        <img src="images/main/optimized-bottoms-category-hero-blackwater-v1.jpg" alt="Model lower half in a charcoal skirt reflected in a dark stone pool">
       </div>
     </section>
 
@@ -54,16 +142,63 @@
         <span>THE BOTTOMS EDIT</span>
       </div>
 
-      <div class="preview-product-grid preview-product-grid--single">
-        <article class="preview-product-card">
-          <div class="preview-product-image">
-            <img src="images/main/bottoms-category-model-mini-skirt-alt-scene.png" alt="Model wearing the Static Velvet Mini skirt">
+      <div class="preview-product-grid preview-product-grid--bottoms">
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=static-velvet-mini" aria-label="View Static Velvet Mini">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/bottoms-category-model-mini-skirt-alt-scene.png" alt="Model wearing the Static Velvet Mini skirt">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-static-velvet-mini-cutout.png" alt="" aria-hidden="true">
             <span class="image-index">01</span>
-          </div>
-          <div class="preview-product-info"><div><h3>STATIC VELVET MINI</h3><p>Crushed velvet mini skirt · Black</p></div><span class="preview-price">$92</span></div>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=static-velvet-mini">STATIC VELVET MINI</a></h3><p>Crushed velvet mini skirt · Black</p></div><span class="preview-price">$92</span></div>
         </article>
-      </div>
-<div class="collection-endnote"><span></span><p>MADE FOR THE SPACE BETWEEN</p><span></span></div>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=false-step-skort" aria-label="View False Step Skort">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-bottoms-false-step-skort-model.jpg" alt="Model wearing the black False Step asymmetric skort with eye-shaped clasp">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-false-step-skort-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">02</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=false-step-skort">FALSE STEP SKORT</a></h3><p>Asymmetric skort · Black</p></div><span class="preview-price">$98</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card bottoms-vigil-card">
+          <a class="preview-product-image" href="product.html?sku=vigil-lace-skirt" aria-label="View Vigil Lace Skirt">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-bottoms-vigil-lace-skirt-model.jpg" alt="Vigil Lace Skirt worn from the waist to upper thighs, with layered black and oxblood lace, silver chains, eyelets and a spiked clasp">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-vigil-lace-skirt-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">03</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=vigil-lace-skirt">VIGIL LACE SKIRT</a></h3><p>Asymmetric lace tiers + chain hardware · Oxblood</p></div><span class="preview-price">$148</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card bottoms-selected-product">
+          <a class="preview-product-image" href="product.html?sku=witness-seam-trouser" aria-label="View Witness Seam Trouser">
+            <img loading="lazy" decoding="async" src="images/main/optimized-bottoms-witness-seam-trouser-model.jpg" alt="Charcoal tailored trousers worn by a model, with a curved side seam and ankle eyelet">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-witness-seam-trouser-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">04</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=witness-seam-trouser">WITNESS SEAM TROUSER</a></h3><p>Curved-seam tailored trousers · Charcoal</p></div><span class="preview-price">$138</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card bottoms-selected-product">
+          <a class="preview-product-image" href="product.html?sku=duskline-denim" aria-label="View Duskline Denim">
+            <img loading="lazy" decoding="async" src="images/main/optimized-bottoms-duskline-denim-model.jpg" alt="Washed charcoal straight-leg jeans worn by a model, with contrast double stitching">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-duskline-denim-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">05</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=duskline-denim">DUSKLINE DENIM</a></h3><p>Washed straight-leg denim · Charcoal</p></div><span class="preview-price">$128</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card bottoms-selected-product bottoms-nocte-card">
+          <a class="preview-product-image" href="product.html?sku=nocte-shade-denim" aria-label="View Nocte Shade Denim">
+            <img loading="lazy" decoding="async" src="images/main/optimized-bottoms-nocte-shade-denim-model.jpg" alt="Model wearing full-length charcoal Nocte Shade flared jeans with smoky ash print and a silver chain charm">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/bottoms-nocte-shade-denim-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">06</span>
+            
+          </a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=nocte-shade-denim">NOCTE SHADE DENIM</a></h3><p>Printed washed denim · Flared fit · Metal charm</p></div><span class="preview-price">$158</span></div>
+        </article>
+      </div></div>
+      <div class="collection-endnote"><span></span><p>MADE FOR THE SPACE BETWEEN</p><span></span></div>
     </section>
 
     <section class="other-categories" aria-label="Explore other categories">
@@ -72,19 +207,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="Dream Witness home"><img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness"></a>
-      <div class="footer-links" role="group" aria-label="Footer navigation">
-        <div class="footer-link-column footer-shop-links" role="img" aria-label="Shop: All products, new arrivals, tops, outerwear, bottoms, accessories"><span class="footer-link-heading footer-shop-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-shop-all"></span><span class="footer-link-item footer-shop-new"></span><span class="footer-link-item footer-shop-tops"></span><span class="footer-link-item footer-shop-outerwear"></span><span class="footer-link-item footer-shop-bottoms"></span><span class="footer-link-item footer-shop-accessories"></span></div></div>
-        <div class="footer-link-column footer-explore-links" role="img" aria-label="Explore: Our Story, The Muse"><span class="footer-link-heading footer-explore-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-explore-story"></span><span class="footer-link-item footer-explore-muse"></span></div></div>
-        <div class="footer-link-column footer-support-links" role="img" aria-label="Support: FAQ, shipping and returns, contact"><span class="footer-support-heading" aria-hidden="true"></span><div class="footer-support-items" aria-hidden="true"><span class="footer-support-item footer-support-faq"></span><span class="footer-support-item footer-support-shipping"></span><span class="footer-support-item footer-support-contact"></span></div></div>
+      <a class="footer-brand" href="index.html#top" aria-label="Dream Witness home">
+        <img loading="lazy" decoding="async" src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
+      </a>
+      <div class="footer-links">
+        <nav class="footer-link-column footer-shop-links" aria-labelledby="footer-shop-heading">
+          <h2 id="footer-shop-heading" class="footer-link-heading footer-shop-heading"><span class="visually-hidden">Shop</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#shop" class="footer-link-item footer-shop-all" aria-label="Shop all collections"></a>
+            <a href="index.html#new-arrivals" class="footer-link-item footer-shop-new" aria-label="New arrivals"></a>
+            <a href="tops.html" class="footer-link-item footer-shop-tops" aria-label="Tops"></a>
+            <a href="outerwear.html" class="footer-link-item footer-shop-outerwear" aria-label="Outerwear"></a>
+            <a href="bottoms.html" class="footer-link-item footer-shop-bottoms" aria-label="Bottoms"></a>
+            <a href="accessories.html" class="footer-link-item footer-shop-accessories" aria-label="Accessories"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-explore-links" aria-labelledby="footer-explore-heading">
+          <h2 id="footer-explore-heading" class="footer-link-heading footer-explore-heading"><span class="visually-hidden">Explore</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#story" class="footer-link-item footer-explore-story" aria-label="Our story"></a>
+            <a href="index.html#the-muse" class="footer-link-item footer-explore-muse" aria-label="The Muse"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-support-links" aria-labelledby="footer-support-heading">
+          <h2 id="footer-support-heading" class="footer-support-heading"><span class="visually-hidden">Support</span></h2>
+          <div class="footer-support-items">
+            <a href="support.html#faq" class="footer-support-item footer-support-faq" aria-label="Frequently asked questions"></a>
+            <a href="support.html#shipping" class="footer-support-item footer-support-shipping" aria-label="Shipping and returns"></a>
+            <a href="support.html#contact" class="footer-support-item footer-support-contact" aria-label="Contact Dream Witness"></a>
+          </div>
+        </nav>
       </div>
       <div class="footer-newsletter">
-        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness.">
-        <form class="newsletter-form"><label class="visually-hidden" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address"><button type="button" aria-label="Newsletter preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button></form>
-        <div class="social-links" aria-label="Social channels"><span><img src="images/main/dream-witness-instagram-icon.png" alt="Instagram"></span><span><img src="images/main/dream-witness-tiktok-icon.png" alt="TikTok"></span><span><img src="images/main/dream-witness-youtube-icon.png" alt="YouTube"></span></div>
-        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved.">
+        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness." loading="lazy" decoding="async">
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Open your email app to request newsletter updates">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </button>
+        </form>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+        <div class="social-links" aria-label="Social platforms (profile addresses are not configured)">
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-instagram-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-tiktok-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-youtube-icon.png" alt=""></span>
+        </div>
+        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved." loading="lazy" decoding="async">
       </div>
     </div>
   </footer>

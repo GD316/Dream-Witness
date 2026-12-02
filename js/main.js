@@ -2,14 +2,22 @@
   const slides = [...document.querySelectorAll('.hero-slide')];
   const dots = [...document.querySelectorAll('.hero-dot')];
   const hero = document.querySelector('.hero');
+  const autoplayToggle = document.querySelector('.hero-autoplay-toggle');
   let activeIndex = 0;
   let timer = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoplayPaused = reducedMotion;
+
+  function syncAutoplayControl() {
+    if (!autoplayToggle) return;
+    autoplayToggle.setAttribute('aria-pressed', String(autoplayPaused));
+    autoplayToggle.setAttribute('aria-label', autoplayPaused ? 'Play banner rotation' : 'Pause banner rotation');
+  }
 
   function syncBannerVideo() {
     const video = slides[1]?.querySelector('.hero-banner-video');
     if (!video) return;
-    if (activeIndex === 1 && !document.hidden && !reducedMotion) {
+    if (activeIndex === 1 && !document.hidden && !reducedMotion && !autoplayPaused) {
       const playback = video.play();
       if (playback && typeof playback.catch === 'function') playback.catch(() => {});
     } else {
@@ -42,7 +50,7 @@
   }
   function startAutoplay() {
     stopAutoplay();
-    if (reducedMotion || document.hidden) return;
+    if (autoplayPaused || document.hidden) return;
     timer = window.setInterval(() => showSlide(activeIndex + 1), 7800);
   }
 
@@ -50,6 +58,14 @@
     showSlide(Number(dot.dataset.goTo), true);
     startAutoplay();
   }));
+  autoplayToggle?.addEventListener('click', () => {
+    autoplayPaused = !autoplayPaused;
+    syncAutoplayControl();
+    if (autoplayPaused) stopAutoplay();
+    else startAutoplay();
+    syncBannerVideo();
+  });
+  syncAutoplayControl();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopAutoplay();
@@ -85,24 +101,6 @@
         // The button still works for this page view when local storage is blocked.
       }
     });
-  });
-
-  const newsletterForm = document.querySelector('#newsletter-form');
-  const newsletterStatus = document.querySelector('#newsletter-status');
-  newsletterForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const emailInput = newsletterForm.querySelector('input[type="email"]');
-    const email = emailInput?.value.trim();
-    if (!email || !emailInput.checkValidity()) {
-      emailInput?.reportValidity();
-      return;
-    }
-
-    const recipient = 'ckrgksehdwn@naver.com';
-    const subject = encodeURIComponent('Dream Witness Newsletter Sign-up');
-    const body = encodeURIComponent('Please add ' + email + ' to the Dream Witness newsletter.');
-    if (newsletterStatus) newsletterStatus.textContent = 'Your email app will open with a sign-up request. Send it there to complete your signup.';
-    window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
   });
 
   const toggle = document.querySelector('.menu-toggle');

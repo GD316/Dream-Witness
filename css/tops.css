@@ -22,7 +22,10 @@ body { background: #171416; }
 .preview-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px, 2.2vw, 34px); padding-top: 26px; }
 .preview-product-image { width: 100%; padding: 0; border: 0; color: inherit; text-align: left; cursor: pointer; position: relative; display: block; overflow: hidden; aspect-ratio: 880 / 940; background: #251d1f; transition: background .5s ease; }
 .preview-product-image::after { position: absolute; inset: 55% 0 0; content: ""; background: linear-gradient(0deg, rgba(12,9,10,.08), transparent); pointer-events: none; }
-.preview-product-image img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .3s ease; filter: saturate(.94) brightness(1.18) contrast(1.06); }
+.preview-product-image img { width: 100%; height: 100%; object-fit: cover; transform-origin: var(--wheel-origin, 50% 50%); translate: var(--wheel-pan-x, 0px) var(--wheel-pan-y, 0px); scale: var(--wheel-zoom, 1); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .3s ease, translate .12s ease, scale .16s ease; filter: saturate(.94) brightness(1.18) contrast(1.06); }
+.preview-product-image.is-wheel-zoomed { cursor: grab; }
+.preview-product-image.is-zoom-panning { cursor: grabbing; }
+.preview-product-image.is-zoom-panning img { transition: none !important; }
 .preview-product-image .product-hover-image { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 3% 7%; object-fit: contain; opacity: 0; transform: scale(.97); filter: none; }
 .preview-product-card:nth-child(2) .preview-product-image img { object-position: 94% center; filter: saturate(.96) brightness(1.3) contrast(1.07); }
 .preview-product-card:nth-child(3) .preview-product-image img { object-position: 100% center; filter: saturate(.98) brightness(1.32) contrast(1.08); }
@@ -40,6 +43,8 @@ body { background: #171416; }
 .image-index { position: absolute; z-index: 1; left: 16px; bottom: 17px; color: rgba(244,231,225,.82); font: 10px/1 Arial, sans-serif; letter-spacing: .16em; }
 .preview-product-info { display: flex; justify-content: space-between; gap: 12px; padding: 16px 1px 0; color: #e8d9d4; }
 .preview-product-info h3 { margin: 0; font: 12px/1.5 Arial, sans-serif; letter-spacing: .12em; font-weight: 500; }
+.preview-product-info h3 a { transition: color .18s ease; }
+.preview-product-info h3 a:hover, .preview-product-info h3 a:focus-visible { color: #dfbbb7; }
 .preview-product-info p { margin: 6px 0 0; color: #a9928d; font: 12px/1.5 Georgia, 'Times New Roman', serif; }
 .preview-product-info > .preview-price { display: block; flex: 0 0 5ch; width: 5ch; margin-left: auto; color: #d2beb8; font: 13px/1.5 Arial, Helvetica, sans-serif; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; letter-spacing: 0; text-align: left; white-space: nowrap; }
 .collection-endnote { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 70px; color: #9e8883; }
@@ -127,4 +132,26 @@ body { background: #171416; }
   .category-lead--outerwear h1 { font-size: clamp(42px, 11vw, 68px); }
   .category-lead--bottoms h1 { font-size: clamp(48px, 13vw, 80px); }
   .category-lead--accessories h1 { font-size: clamp(38px, 10vw, 64px); }
+}
+/* Local preview treatment for the new Outerwear campaign banner. */
+.category-lead--outerwear-preview::before { background: radial-gradient(ellipse at 25% 45%, rgba(84,101,112,.3), transparent 58%), linear-gradient(100deg, #191c1f 0%, #202428 58%, rgba(24,28,31,.2) 100%); }
+.category-lead--outerwear-preview .category-lead-art::after { background: linear-gradient(90deg, #1b2023 0%, rgba(27,32,35,.06) 45%, rgba(15,17,20,.02) 100%), linear-gradient(0deg, rgba(15,17,20,.16), transparent 36%); }
+.category-lead--outerwear-preview .category-lead-art img { object-fit: cover; object-position: right center; filter: saturate(.78) brightness(.94) contrast(1.06); }
+@media (max-width: 700px) {
+  .category-lead--outerwear-preview .category-lead-art::after { background: linear-gradient(0deg, #1b2023 0%, rgba(27,32,35,.48) 18%, rgba(27,32,35,.04) 58%), linear-gradient(90deg, rgba(20,23,25,.05), rgba(20,23,25,.1)); }
+  .category-lead--outerwear-preview .category-lead-art img { object-position: 70% center; }
+}
+/* Outerwear card-specific exposure and crop adjustments. */
+.afterimage-moto-product .preview-product-image > img:first-of-type { filter: saturate(.96) brightness(.92) contrast(1); }
+
+/* Slot 03: keep the full Ashen Witness coat visible and softly extend its dark backdrop. */
+.ashen-witness-product .preview-product-image { background: #211a1a; }
+.ashen-witness-product .preview-product-image::before { content: none; }
+.ashen-witness-product .preview-product-image > img:first-of-type {
+  object-fit: cover; object-position: center;
+  filter: saturate(.96) brightness(1.02) contrast(1.04);
+}
+.ashen-witness-product .image-index { z-index: 2; }
+.ashen-witness-product:hover .preview-product-image > img:first-of-type {
+  filter: saturate(.98) brightness(1.08) contrast(1.05);
 }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="Complete your Dream Witness order.">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/main/dream-witness-eye-favicon.ico">
+  <title>Checkout — Dream Witness</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tops.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script src="js/tops.js" defer></script>
+  <script src="js/cart-count.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/footer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="brand-lockup" href="index.html" aria-label="Dream Witness home">
+      <img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="index.html#shop" aria-label="Shop"><img src="images/main/shop.png" alt="Shop"></a>
+      <a href="index.html#new-arrivals" aria-label="New arrivals"><img src="images/main/dream-witness-label-new.png" alt="New arrivals"></a>
+      <a href="index.html#story" aria-label="Story"><img src="images/main/dream-witness-label-story-final.png" alt="Story"></a>
+      <a href="index.html#the-muse" aria-label="The Muse"><img src="images/main/dream-witness-label-the-muse.png" alt="The Muse"></a>
+    </nav>
+    <button class="bag-icon" id="open-bag" type="button" aria-label="Open shopping bag, 0 items">
+      <img src="images/main/dream-witness-shopping-bag-transparent.png" alt="">
+      <span class="bag-count" aria-hidden="true">0</span>
+    </button>
+  </header>
+
+  <main class="checkout-shell" id="main-content">
+    <nav class="checkout-breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">HOME</a><span>/</span><button type="button" id="edit-bag">YOUR BAG</button><span>/</span><span aria-current="page">CHECKOUT</span>
+    </nav>
+    <header class="checkout-intro">
+      <p class="checkout-eyebrow">THE DREAM WITNESS COLLECTION · CHECKOUT</p>
+      <h1>Complete the order.</h1>
+      <p>A quiet final step before your piece leaves the dark.</p>
+    </header>
+
+    <section class="checkout-empty" id="checkout-empty" hidden>
+      <p class="checkout-eyebrow">NOTHING TO CARRY JUST YET</p>
+      <h2>Your bag is empty.</h2>
+      <a class="checkout-secondary-link" href="index.html#new-arrivals">RETURN TO NEW ARRIVALS <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <div class="checkout-layout" id="checkout-layout">
+      <form class="checkout-form" id="checkout-form">
+        <section class="checkout-section" aria-labelledby="contact-heading">
+          <div class="checkout-section-heading"><span>01</span><h2 id="contact-heading">Contact</h2></div>
+          <label class="checkout-field">Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+        </section>
+
+        <section class="checkout-section" aria-labelledby="delivery-heading">
+          <div class="checkout-section-heading"><span>02</span><h2 id="delivery-heading">Delivery details</h2></div>
+          <div class="checkout-fields-two">
+            <label class="checkout-field">First name<input type="text" name="given-name" autocomplete="given-name" required></label>
+            <label class="checkout-field">Last name<input type="text" name="family-name" autocomplete="family-name" required></label>
+          </div>
+          <label class="checkout-field">Country or region<select name="country" autocomplete="country-name" required><option value="South Korea" selected>South Korea</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="Japan">Japan</option><option value="Other">Other</option></select></label>
+          <label class="checkout-field">Street address<input type="text" name="address-line1" autocomplete="address-line1" required></label>
+          <label class="checkout-field">Apartment, suite, etc. <span>(optional)</span><input type="text" name="address-line2" autocomplete="address-line2"></label>
+          <div class="checkout-fields-three">
+            <label class="checkout-field">City<input type="text" name="city" autocomplete="address-level2" required></label>
+            <label class="checkout-field">State / province<input type="text" name="region" autocomplete="address-level1"></label>
+            <label class="checkout-field">Postal code<input type="text" name="postal-code" autocomplete="postal-code" required></label>
+          </div>
+          <label class="checkout-field">Phone <span>(optional)</span><input type="tel" name="tel" autocomplete="tel"></label>
+        </section>
+
+        <section class="checkout-section" aria-labelledby="payment-heading">
+          <div class="checkout-section-heading"><span>03</span><h2 id="payment-heading">Payment</h2></div>
+          <p class="checkout-payment-note">Payment will not be processed in this preview.</p>
+        </section>
+        <button class="checkout-submit" id="place-demo-order" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button>
+        <p class="checkout-footnote">Preview only · No payment will be processed. Delivery details are not saved.</p>
+      </form>
+
+      <aside class="checkout-summary" aria-labelledby="summary-heading">
+        <div class="checkout-summary-heading"><p class="checkout-eyebrow">THE PIECES YOU CHOSE</p><h2 id="summary-heading">Order summary</h2></div>
+        <div class="checkout-items" id="checkout-items"></div>
+        <dl class="checkout-totals">
+          <div><dt>Subtotal</dt><dd id="checkout-subtotal">$0</dd></div>
+          <div><dt>Standard shipping</dt><dd id="checkout-shipping">$0</dd></div>
+          <div class="checkout-grand-total"><dt>Total <span>USD</span></dt><dd id="checkout-total">$0</dd></div>
+        </dl>
+        <p class="checkout-summary-note">Shipping and totals are illustrative.</p>
+      </aside>
+    </div>
+
+    <section class="checkout-complete" id="checkout-complete" hidden aria-labelledby="complete-heading">
+      <p class="checkout-eyebrow">ORDER CONFIRMATION</p>
+      <h2 id="complete-heading">Your order is confirmed.</h2>
+      <p>This checkout preview is complete. No payment was taken, no delivery details were saved, and no shipment was created.</p>
+      <p class="checkout-order-number">REFERENCE <strong id="checkout-reference">DW-</strong></p>
+      <a class="checkout-submit checkout-home-link" href="index.html#new-arrivals">RETURN TO THE COLLECTION</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html#top" aria-label="Dream Witness home">
+        <img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness" loading="lazy" decoding="async">
+      </a>
+      <div class="footer-links">
+        <nav class="footer-link-column footer-shop-links" aria-labelledby="footer-shop-heading">
+          <h2 id="footer-shop-heading" class="footer-link-heading footer-shop-heading"><span class="visually-hidden">Shop</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#shop" class="footer-link-item footer-shop-all" aria-label="Shop all collections"></a>
+            <a href="index.html#new-arrivals" class="footer-link-item footer-shop-new" aria-label="New arrivals"></a>
+            <a href="tops.html" class="footer-link-item footer-shop-tops" aria-label="Tops"></a>
+            <a href="outerwear.html" class="footer-link-item footer-shop-outerwear" aria-label="Outerwear"></a>
+            <a href="bottoms.html" class="footer-link-item footer-shop-bottoms" aria-label="Bottoms"></a>
+            <a href="accessories.html" class="footer-link-item footer-shop-accessories" aria-label="Accessories"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-explore-links" aria-labelledby="footer-explore-heading">
+          <h2 id="footer-explore-heading" class="footer-link-heading footer-explore-heading"><span class="visually-hidden">Explore</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#story" class="footer-link-item footer-explore-story" aria-label="Our story"></a>
+            <a href="index.html#the-muse" class="footer-link-item footer-explore-muse" aria-label="The Muse"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-support-links" aria-labelledby="footer-support-heading">
+          <h2 id="footer-support-heading" class="footer-support-heading"><span class="visually-hidden">Support</span></h2>
+          <div class="footer-support-items">
+            <a href="support.html#faq" class="footer-support-item footer-support-faq" aria-label="Frequently asked questions"></a>
+            <a href="support.html#shipping" class="footer-support-item footer-support-shipping" aria-label="Shipping and returns"></a>
+            <a href="support.html#contact" class="footer-support-item footer-support-contact" aria-label="Contact Dream Witness"></a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-newsletter">
+        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness." loading="lazy" decoding="async">
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Open your email app to request newsletter updates">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </button>
+        </form>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+        <div class="social-links" aria-label="Social platforms (profile addresses are not configured)">
+          <span aria-hidden="true"><img src="images/main/dream-witness-instagram-icon.png" alt="" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true"><img src="images/main/dream-witness-tiktok-icon.png" alt="" loading="lazy" decoding="async"></span>
+          <span aria-hidden="true"><img src="images/main/dream-witness-youtube-icon.png" alt="" loading="lazy" decoding="async"></span>
+        </div>
+        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved." loading="lazy" decoding="async">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

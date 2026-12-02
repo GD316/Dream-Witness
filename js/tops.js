@@ -3,14 +3,16 @@
     const button = card.querySelector('[data-view-toggle]');
     if (!button) return;
     const name = button.dataset.viewToggle;
+    const productLabel = button.dataset.viewProductLabel || "garment-only view";
+    const wornLabel = button.dataset.viewWornLabel || "model photo";
     button.addEventListener('click', () => {
       const showingGarment = card.classList.toggle('is-garment-view');
       button.setAttribute('aria-pressed', String(showingGarment));
       button.setAttribute(
         'aria-label',
         showingGarment
-          ? 'Show model photo for ' + name
-          : 'Show garment-only view for ' + name
+          ? 'Show ' + wornLabel + ' for ' + name
+          : 'Show ' + productLabel + ' for ' + name
       );
     });
   });

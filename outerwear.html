@@ -9,9 +9,37 @@
   <title>Outerwear — Dream Witness</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/tops.css">
+  <script src="js/product-zoom.js" defer></script>
   <script src="js/tops.js" defer></script>
+  <style>
+    /* Outerwear garment-only interaction treatment. */
+    .preview-product-card.product-hover-card .preview-product-image {
+      background: radial-gradient(ellipse at 50% 42%, #514947 0%, #3b3637 58%, #242225 100%);
+    }
+    .preview-product-card.product-hover-card .preview-product-image .product-hover-image {
+      padding: 4% 7%;
+      object-fit: contain;
+    }
+    .preview-product-card.product-hover-card:hover .preview-product-image::after,
+    .preview-product-card.product-hover-card.is-garment-view .preview-product-image::after {
+      opacity: 0;
+    }
+    .preview-product-card.product-hover-card:hover .preview-product-image > .product-hover-image,
+    .preview-product-card.product-hover-card.is-garment-view .preview-product-image > .product-hover-image {
+      opacity: 1;
+      transform: scale(1);
+      filter: none;
+    }
+    .preview-product-card.product-hover-card:hover .image-index,
+    .preview-product-card.product-hover-card.is-garment-view .image-index {
+      color: rgba(244, 231, 225, .84);
+    }
+  </style>
+  <script src="js/cart-count.js" defer></script>
+  <script src="js/footer.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="top">
     <a class="brand-lockup" href="index.html" aria-label="Dream Witness home">
       <img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
@@ -23,7 +51,10 @@
       <a href="index.html#story" aria-label="Story"><img src="images/main/dream-witness-label-story-final.png" alt="Story"></a>
       <a href="index.html#the-muse" aria-label="The Muse"><img src="images/main/dream-witness-label-the-muse.png" alt="The Muse"></a>
     </nav>
-    <span class="bag-icon" role="img" aria-label="Shopping is currently inactive"><img src="images/main/dream-witness-shopping-bag-transparent.png" alt=""></span>
+    <button class="bag-icon" id="open-bag" type="button" aria-label="Open shopping bag, 0 items">
+      <img src="images/main/dream-witness-shopping-bag-transparent.png" alt="">
+      <span class="bag-count" aria-hidden="true">0</span>
+    </button>
   </header>
 
   <main id="main-content">
@@ -31,14 +62,14 @@
       <a href="index.html">HOME</a><span>/</span><a href="index.html#shop">SHOP</a><span>/</span><span aria-current="page">OUTERWEAR</span>
     </nav>
 
-    <section class="category-lead category-lead--outerwear" aria-labelledby="category-title">
+    <section class="category-lead category-lead--outerwear category-lead--outerwear-preview" aria-labelledby="category-title">
       <div class="category-lead-copy">
         <p class="eyebrow">THE DREAM WITNESS COLLECTION</p>
         <h1 id="category-title">OUTERWEAR</h1>
         <p class="category-description">Protective layers with a shadowed edge<br>for the hours between sleep and waking.</p>
       </div>
       <div class="category-lead-art">
-        <img src="images/main/outerwear-new-arrival-hooded-cape-coat-talisman-handfix.png" alt="The Veilkeeper Cape Coat worn by a Dream Witness model">
+        <img src="images/main/optimized-outerwear-category-hero-draft.jpg" alt="Veilkeeper cape coat hanging in a fitting room, its shadow on the wall">
       </div>
     </section>
 
@@ -46,7 +77,7 @@
       <div class="collection-heading">
         <div>
           <p class="eyebrow">AFTER-HOURS DRESSING</p>
-          <h2>Pieces for the in-between.</h2>
+          <h2>Keep the night close.</h2>
         </div>
       </div>
 
@@ -54,13 +85,48 @@
         <span>THE OUTERWEAR EDIT</span>
       </div>
 
-      <div class="preview-product-grid preview-product-grid--single">
-        <article class="preview-product-card">
-          <div class="preview-product-image">
-            <img src="images/main/outerwear-new-arrival-hooded-cape-coat-talisman-handfix.png" alt="Model wearing the Veilkeeper Cape Coat">
-            <span class="image-index">01</span>
-          </div>
-          <div class="preview-product-info"><div><h3>VEILKEEPER CAPE COAT</h3><p>Hooded cape coat · Oxblood</p></div><span class="preview-price">$198</span></div>
+      <div class="preview-product-grid">
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=veilkeeper-cape-coat" aria-label="View Veilkeeper Cape Coat">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/outerwear-new-arrival-hooded-cape-coat-talisman-2x-volume-v1.png" alt="Model wearing the Veilkeeper Cape Coat">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-veilkeeper-cape-coat-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">01</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=veilkeeper-cape-coat">VEILKEEPER CAPE COAT</a></h3><p>Hooded cape coat · Oxblood · Talisman clasp</p></div><span class="preview-price">$198</span></div>
+        </article>
+        <article class="preview-product-card afterimage-moto-product product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=afterimage-moto" aria-label="View Afterimage Moto">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-outerwear-afterimage-moto-model-framed-v2-volume-v1.jpg" alt="Model wearing the fitted graphite Afterimage Moto jacket">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-afterimage-moto-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">02</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=afterimage-moto">AFTERIMAGE MOTO</a></h3><p>Fitted leather jacket · Graphite</p></div><span class="preview-price">$228</span></div>
+        </article>
+        <article class="preview-product-card ashen-witness-product product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=ashen-witness-trench" aria-label="View Ashen Witness Trench">
+            <img loading="eager" decoding="async" fetchpriority="high" src="images/main/optimized-outerwear-ashen-witness-trench-model-v2-volume-v4.jpg" alt="Model wearing the black Ashen Witness Trench with oxblood lace and chain details">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-ashen-witness-trench-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">03</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=ashen-witness-trench">ASHEN WITNESS TRENCH</a></h3><p>Distressed twill · Oxblood lace · Chain hardware</p></div><span class="preview-price">$298</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=mourning-lace-bolero" aria-label="View Mourning Lace Bolero">
+            <img loading="lazy" decoding="async" src="images/main/optimized-outerwear-veil-mesh-bolero-model-volume-v4.jpg" alt="Model wearing the sheer smoke-gray Mourning Lace Bolero">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-mourning-lace-bolero-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">04</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=mourning-lace-bolero">MOURNING LACE BOLERO</a></h3><p>Sheer mesh bolero · Smoke · Scalloped lace</p></div><span class="preview-price">$128</span></div>
+        </article>
+        <article class="preview-product-card product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=undertow-duster" aria-label="View Undertow Duster">
+            <img loading="lazy" decoding="async" src="images/main/optimized-outerwear-undertow-duster-model-bg-v2-volume-v4.jpg" alt="Model wearing the fitted blue-gray Undertow Duster coat in a cool hotel vestibule">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-undertow-duster-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">05</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=undertow-duster">UNDERTOW DUSTER</a></h3><p>Longline wool coat · Blue-gray</p></div><span class="preview-price">$268</span></div>
+        </article>
+        <article class="preview-product-card cold-witness-product product-hover-card">
+          <a class="preview-product-image" href="product.html?sku=hollow-hour-suede" aria-label="View Hollow Hour Suede">
+            <img loading="lazy" decoding="async" src="images/main/optimized-outerwear-cold-witness-suede-model-expanded-bg-v3-volume-v4.jpg" alt="Model wearing the fitted gray-green Hollow Hour Suede jacket">
+            <img class="product-hover-image" loading="lazy" decoding="async" src="images/main/outerwear-hollow-hour-suede-product-cutout.png" alt="" aria-hidden="true">
+            <span class="image-index">06</span></a>
+          <div class="preview-product-info"><div><h3><a href="product.html?sku=hollow-hour-suede">HOLLOW HOUR SUEDE</a></h3><p>Fitted suede jacket · Gray-green</p></div><span class="preview-price">$218</span></div>
         </article>
       </div>
 <div class="collection-endnote"><span></span><p>MADE FOR THE SPACE BETWEEN</p><span></span></div>
@@ -72,19 +138,55 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="Dream Witness home"><img src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness"></a>
-      <div class="footer-links" role="group" aria-label="Footer navigation">
-        <div class="footer-link-column footer-shop-links" role="img" aria-label="Shop: All products, new arrivals, tops, outerwear, bottoms, accessories"><span class="footer-link-heading footer-shop-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-shop-all"></span><span class="footer-link-item footer-shop-new"></span><span class="footer-link-item footer-shop-tops"></span><span class="footer-link-item footer-shop-outerwear"></span><span class="footer-link-item footer-shop-bottoms"></span><span class="footer-link-item footer-shop-accessories"></span></div></div>
-        <div class="footer-link-column footer-explore-links" role="img" aria-label="Explore: Our Story, The Muse"><span class="footer-link-heading footer-explore-heading" aria-hidden="true"></span><div class="footer-link-items" aria-hidden="true"><span class="footer-link-item footer-explore-story"></span><span class="footer-link-item footer-explore-muse"></span></div></div>
-        <div class="footer-link-column footer-support-links" role="img" aria-label="Support: FAQ, shipping and returns, contact"><span class="footer-support-heading" aria-hidden="true"></span><div class="footer-support-items" aria-hidden="true"><span class="footer-support-item footer-support-faq"></span><span class="footer-support-item footer-support-shipping"></span><span class="footer-support-item footer-support-contact"></span></div></div>
+      <a class="footer-brand" href="index.html#top" aria-label="Dream Witness home">
+        <img loading="lazy" decoding="async" src="images/main/dream-witness-lockup-transparent.png" alt="Dream Witness">
+      </a>
+      <div class="footer-links">
+        <nav class="footer-link-column footer-shop-links" aria-labelledby="footer-shop-heading">
+          <h2 id="footer-shop-heading" class="footer-link-heading footer-shop-heading"><span class="visually-hidden">Shop</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#shop" class="footer-link-item footer-shop-all" aria-label="Shop all collections"></a>
+            <a href="index.html#new-arrivals" class="footer-link-item footer-shop-new" aria-label="New arrivals"></a>
+            <a href="tops.html" class="footer-link-item footer-shop-tops" aria-label="Tops"></a>
+            <a href="outerwear.html" class="footer-link-item footer-shop-outerwear" aria-label="Outerwear"></a>
+            <a href="bottoms.html" class="footer-link-item footer-shop-bottoms" aria-label="Bottoms"></a>
+            <a href="accessories.html" class="footer-link-item footer-shop-accessories" aria-label="Accessories"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-explore-links" aria-labelledby="footer-explore-heading">
+          <h2 id="footer-explore-heading" class="footer-link-heading footer-explore-heading"><span class="visually-hidden">Explore</span></h2>
+          <div class="footer-link-items">
+            <a href="index.html#story" class="footer-link-item footer-explore-story" aria-label="Our story"></a>
+            <a href="index.html#the-muse" class="footer-link-item footer-explore-muse" aria-label="The Muse"></a>
+          </div>
+        </nav>
+        <nav class="footer-link-column footer-support-links" aria-labelledby="footer-support-heading">
+          <h2 id="footer-support-heading" class="footer-support-heading"><span class="visually-hidden">Support</span></h2>
+          <div class="footer-support-items">
+            <a href="support.html#faq" class="footer-support-item footer-support-faq" aria-label="Frequently asked questions"></a>
+            <a href="support.html#shipping" class="footer-support-item footer-support-shipping" aria-label="Shipping and returns"></a>
+            <a href="support.html#contact" class="footer-support-item footer-support-contact" aria-label="Contact Dream Witness"></a>
+          </div>
+        </nav>
       </div>
       <div class="footer-newsletter">
-        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness.">
-        <form class="newsletter-form"><label class="visually-hidden" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address"><button type="button" aria-label="Newsletter preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button></form>
-        <div class="social-links" aria-label="Social channels"><span><img src="images/main/dream-witness-instagram-icon.png" alt="Instagram"></span><span><img src="images/main/dream-witness-tiktok-icon.png" alt="TikTok"></span><span><img src="images/main/dream-witness-youtube-icon.png" alt="YouTube"></span></div>
-        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved.">
+        <img class="newsletter-copy" src="images/main/newsletter-copy.png" alt="Join our newsletter. New arrivals and stories from Dream Witness." loading="lazy" decoding="async">
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="visually-hidden" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Open your email app to request newsletter updates">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </button>
+        </form>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+        <div class="social-links" aria-label="Social platforms (profile addresses are not configured)">
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-instagram-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-tiktok-icon.png" alt=""></span>
+          <span aria-hidden="true"><img loading="lazy" decoding="async" src="images/main/dream-witness-youtube-icon.png" alt=""></span>
+        </div>
+        <img class="copyright" src="images/main/copyright.png" alt="Copyright 2026 Dream Witness. All rights reserved." loading="lazy" decoding="async">
       </div>
     </div>
   </footer>
